@@ -37,7 +37,7 @@ export default function About() {
             Industrial engineer from the University of Houston. <b>I started in process engineering and process safety, moved into reliability data and project controls, and kept writing software to make that work less tedious.</b>
           </p>
           <p className="body" data-fade>
-            The software started as a way to stop re-keying the same numbers every week. It turned into the projects on this site: a project controls workspace, an inspection planning tool and EngiVault, a library of calculations that show their work.
+            The software started as a way to stop re-keying the same numbers every week. It turned into the projects on this site: a project controls workspace that traces every number to its record, a maintenance interval optimizer, and EngiVault, a library of calculations that show their work.
           </p>
           <div className="action-row">
             <Link className="btn" href="/work">
@@ -56,7 +56,7 @@ export default function About() {
             ["Based", "Houston"],
             ["Engineering since", "2022"],
             ["Disciplines worked", "Process, safety, piping, reliability, controls, risk"],
-            ["Case studies", "3"],
+            ["Case studies", "2"],
             ["Degree", "Industrial engineering, UH"],
             ["Building now", "EngiVault"],
           ].map(([k, v], i) => (

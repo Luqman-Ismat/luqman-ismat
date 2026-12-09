@@ -76,11 +76,8 @@ export const experience = [
     start: "2026-05",
     end: null,
     kind: "Analytics",
-    summary: "Inspection and failure risk analysis for asset-intensive plants, which shaped the inspection planning optimizer.",
-    details: [
-      "Risk-based inspection analysis and decision support.",
-      "Life-cycle cost and interval optimisation methods.",
-    ],
+    summary: "Risk analysis for asset-intensive plants.",
+    details: ["Risk analysis and decision support."],
   },
 ];
 export const toolGroups = [

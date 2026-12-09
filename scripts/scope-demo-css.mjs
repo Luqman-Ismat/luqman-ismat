@@ -69,7 +69,7 @@ const scope = (name) => ({
 });
 scope.postcss = true;
 
-for (const name of ["project", "inspection"]) {
+for (const name of ["project"]) {
   const from = `public/examples/${name}/style.css`;
   const to = `public/examples/${name}/scoped.css`;
   const css = await readFile(from, "utf8");

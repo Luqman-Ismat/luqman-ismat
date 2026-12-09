@@ -1,5 +1,5 @@
-/* The projects, as case studies. Two run in the browser on fictional records
-   (`kind` project | inspection); EngiVault is a live tool with its own pages. */
+/* The case studies. The project controls workspace runs in the browser on
+   fictional records; the interval optimizer is shown with code-drawn visuals. */
 export type Chapter = {
   id: string;
   title: string;
@@ -9,11 +9,11 @@ export type Chapter = {
   /** a bare view of the mounted app */
   view?: number;
   /** a site component or a code-drawn visual */
-  part?: "calculator" | "converter" | "catalog" | "schematic" | "curves" | "rankings" | "scenarios" | "export";
+  part?: "curves" | "rankings" | "scenarios" | "export";
 };
 export type Product = {
   slug: string;
-  kind: "project" | "inspection" | "engivault";
+  kind: "project" | "intervals";
   no: string;
   name: string;
   short: string;
@@ -31,7 +31,6 @@ export type Product = {
   tryThis: string[];
   built: string[];
   facts: { k: string; v: string }[];
-  live?: { href: string; label: string };
 };
 
 export const products: Product[] = [
@@ -47,11 +46,11 @@ export const products: Product[] = [
     accent: "#e2b45a",
     features: ["Web application", "WBS and Gantt", "Capacity planning", "Schedule import", "Forecasting", "Cost and productivity", "Risk intelligence", "Data visualisation"],
     description:
-      "Nine connected views over one project: a WBS and Gantt schedule, paired capacity heatmaps, MS Project import with version comparison, hours mapping, a forecast worksheet, quality trends, cost and margin, productivity and a risk page. Each view states the question it answers, and every number can be traced back to the record it came from.",
+      "Nine connected views over one project, built around a single schedule. An MS Project file goes in through a Python parser (MPXJ) and comes out as WBS rows with dates, resources, costs and links. Timesheet hours are matched to those rows, a forecast is built on the remaining hours, and cost, productivity, quality and risk all read from the same records. The demo runs a fictional seven-month program with three phases and 240 ledger entries; every figure on screen opens the entries behind it.",
     challenge:
-      "Project controls teams work across a schedule tool, a timesheet export, a cost ledger and a risk register that never agree. Reporting means re-keying the same numbers every week, and by the time a variance shows up in a slide it is already a month old.",
+      "On a capital project the schedule sits in MS Project or P6, hours come from a timesheet export with its own charge codes, cost comes from the ledger, and risk lives in a separate register. None of them share a key. Weekly reporting means mapping the same timesheet labels to the same WBS by hand, re-keying totals into a deck, and hoping nobody asks where a number came from. A variance usually surfaces weeks after the work that caused it.",
     solution:
-      "One workspace with one data model. The schedule is the backbone; hours, cost, forecast and risk hang off its work packages, so a change in one view moves the others. Imports are matched deterministically and every match is reviewable. Charts are drawn by code, not a chart library, so they show exactly what the team needs and nothing else.",
+      "Make the schedule the backbone and hang everything else off its work packages. Imports are compared version to version, so a new schedule shows exactly which tasks moved and by how much before anyone accepts it. Timesheet buckets are matched by a deterministic rule set, exceptions stay visible, and source hours always equal mapped plus unmapped. Forecasts are submitted and approved as snapshots, so last month's number cannot quietly change. Charts are drawn in code, so each one shows only what its question needs.",
     chapters: [
       { id: "schedule", view: 0, title: "Schedule", question: "What is driving the finish date?", text: "The work breakdown, dates, dependencies, resources and baseline in one schedule. The split panes stay aligned while you scroll, so a project lead can review dates while an analyst reviews hours, cost, float and predecessors in the same rows.", steps: ["Expand a phase, then search for a work package.", "Switch from Months to Weeks and compare baseline against projected finish.", "Turn on Critical, inspect dependencies, and export the schedule."] },
       { id: "capacity", view: 1, title: "Capacity", question: "Where does demand exceed capacity?", text: "The same planning horizon from two sides: the hours the work demands and the hours each role can give. Both grids scroll together. The example uses a 160 hour month; daily and weekly views inherit the monthly values rather than pretending to a daily allocation model.", steps: ["Choose one role and switch between FTE and hours.", "Show capacity gap, then add 1 FTE to test a staffing decision.", "Select a cell to inspect its value."] },
@@ -64,84 +63,49 @@ export const products: Product[] = [
       { id: "risk", view: 8, title: "Risk intelligence", question: "Where should the portfolio review start?", text: "Schedule, cost, quality, staffing and forecast signals in one review. A matrix places each project, response timing follows detection to action, and suggested relationships between signals can be confirmed or dismissed. It illustrates triage and traceability, not a prediction of failure.", steps: ["Select a project in the schedule and cost matrix.", "Expand a response timing row to follow detection, acknowledgement and action.", "Confirm or dismiss a suggested relationship, then filter the signal feed."] },
     ],
     together: { title: "All of it, in one workspace", text: "This is the complete application: every chapter above is a tab here, on the same fictional project. Edits survive switching tabs and reset on reload." },
-    takeaways: ["One data model, so a change in the schedule moves hours, cost, forecast and risk.", "Every number traceable to a record, every import reviewable before it is accepted.", "Charts drawn by code to show exactly what the team needs."],
+    takeaways: ["One data model: move a date in the schedule and hours, cost, forecast and risk move with it.", "Every figure opens its source records; every import is reviewed before it is accepted.", "Approved forecasts are frozen, so a month-end number can always be reproduced."],
     tryThis: ["Open Schedule, switch to Weeks and turn on Critical.", "In Capacity, add 1 FTE and watch the gap close.", "In Risk intelligence, review a suggested relationship."],
     built: ["React", "TypeScript", "Python parser (MPXJ)", "PostgreSQL"],
     facts: [
       { k: "Views", v: "9" },
+      { k: "Ledger entries", v: "240" },
       { k: "Imports", v: "MS Project" },
       { k: "Records", v: "Fictional" },
-      { k: "Runs", v: "In the browser" },
     ],
   },
   {
-    slug: "inspection-planning",
-    kind: "inspection",
+    slug: "interval-planning",
+    kind: "intervals",
     no: "02",
-    name: "Inspection planning optimizer",
-    short: "Inspection planning",
-    line: "When each inspection task should happen, decided by cost and risk instead of habit.",
+    name: "Maintenance interval optimizer",
+    short: "Interval planning",
+    line: "How often a recurring maintenance task should run, set by its life-cycle cost instead of by habit.",
     year: "2025",
     type: "Decision tool",
     accent: "#6cc4b4",
-    features: ["Decision tool", "Life-cycle cost", "Optimisation", "Scenario comparison", "Web worker engine", "Excel export", "Data visualisation"],
+    features: ["Decision tool", "Life-cycle cost", "Interval optimisation", "Ranked savings", "Scenario comparison", "Background worker", "Excel export"],
     description:
-      "A task timing workbench for an asset portfolio. It computes a life-cycle cost curve for every inspection task, ranks where a change in interval saves the most, compares scenarios and exports the plan to a workbook.",
+      "For every recurring task in a maintenance plan, the tool draws two costs across every possible interval: what it costs to do the task, and the expected cost of not doing it in time. The sum has a lowest point. The tool finds it for each task, ranks the tasks by how much moving to that point would save, compares two sets of assumptions side by side, and writes the chosen intervals to a workbook.",
     challenge:
-      "Inspection intervals are usually inherited: the plan says every three years because it always has. Nobody can see the cost of inspecting too often against the risk of inspecting too late, so the conversation stays about habit rather than money.",
+      "Most recurring tasks run on the interval they were given years ago: every 12 months because the last plan said so. Do it too often and you pay for work that changes nothing; leave it too long and the cost of a breakdown dominates. Neither cost is visible in the plan, so nobody can argue for changing an interval with numbers.",
     solution:
-      "Make the trade visible. For each task the tool draws inspection cost falling, failure risk rising, and the total with its minimum. The portfolio view ranks the tasks where moving the interval saves the most, settings change the assumptions, and two scenarios can be held side by side before anything is exported.",
+      "Price both sides of the trade for every task and plot them. A task cost that falls as the interval grows, an expected breakdown cost that rises, and their total with its minimum marked. Across a plan of hundreds of tasks only a few are far from their minimum, so the tool sorts by saving and starts the review there. Every assumption is a setting, and the result leaves as a spreadsheet the planning team already knows how to load.",
     chapters: [
-      { id: "curve", part: "curves", title: "The curve", question: "What does an inspection interval really cost?", text: "For each task the engine computes two costs across every interval: the cost of inspecting, which falls as you inspect less often, and the expected cost of failure, which rises. Their sum has a minimum. That minimum is the interval the money argues for, before anyone's habit gets a vote.", steps: ["Move across the chart to read the three costs at any interval.", "Find the optimum, marked on the total.", "Notice how flat or sharp the minimum is; that is how much the interval matters."] },
-      { id: "rankings", part: "rankings", title: "The ranking", question: "Which tasks are worth changing first?", text: "Across a portfolio of hundreds of tasks, most intervals are close enough. The ranking sorts by the saving available from moving each task to its optimum, so the review starts where the money is. Top contributors are grouped by train and asset so a decision can be taken at the right level.", steps: ["Hover a bar to read the current interval, the optimum and the saving.", "Read down: the list falls off quickly, and that is the point.", "Group by train or asset in the workbench to decide in context."] },
-      { id: "scenarios", part: "scenarios", title: "Scenarios", question: "What if the assumptions were different?", text: "Every assumption is a setting: failure cost, inspection cost, discount rate, minimum life, horizon. A scenario holds one set. Two scenarios are compared side by side with the recalculation running in a background worker, so the interface stays responsive while thousands of curves are recomputed.", steps: ["Compare Baseline planning against Earlier intervention.", "Read the delta per decision type: pull in, defer, keep, add.", "Change a setting in the workbench and recalculate."] },
-      { id: "export", part: "export", title: "The handoff", question: "How does a decision leave the tool?", text: "A plan nobody can act on is a chart. The workbench exports the cost and benefit workbook and a model import sheet, so the chosen intervals go straight into the planning system the team already uses. Checks and acceptance gates run before export, and the export says which scenario it came from.", steps: ["Run the checks.", "Export the cost and benefit workbook.", "Export the model import sheet for the planning system."] },
+      { id: "curve", part: "curves", title: "The curve", question: "What does an interval really cost?", text: "Every interval has two prices. Do the task more often and you pay for more visits; do it less often and the chance of a breakdown in between grows, along with what that breakdown costs. The engine computes both for every interval, adds them, and marks the minimum. How flat the bottom is matters as much as where it is. A flat bottom means the interval barely matters; a sharp one means it is worth getting right.", steps: ["Move across the chart to read task cost, breakdown cost and total at any interval.", "Find the optimum, marked on the total.", "Look at how flat the bottom is either side of it."] },
+      { id: "rankings", part: "rankings", title: "The ranking", question: "Which tasks are worth changing first?", text: "Eight tasks, ranked by the saving from moving each to its optimum. The exchanger tube task runs every 2 years today; its optimum is 3.6, worth about 142k over the horizon. The pump bearing task moves from 1.0 to 1.4 years for 61k. By the instrument loop the saving is down to 6k, and the drain header is already at its optimum. A few tasks carry most of the money, so the review starts with them.", steps: ["Hover a bar to read the current interval, the optimum and the saving.", "Read down the list and watch how quickly the saving drops.", "Notice the last task: already optimal, nothing to change."] },
+      { id: "scenarios", part: "scenarios", title: "Scenarios", question: "What if the assumptions were different?", text: "The answer depends on inputs people disagree about: the cost of a breakdown, the cost of the task, the discount rate, the planning horizon. Each set of inputs is a scenario. Two are compared here, a baseline and an earlier-intervention case, and the difference is counted by decision: tasks pulled in, deferred, kept or added. Thousands of curves are recalculated in a background worker so the page never freezes.", steps: ["Compare the baseline against earlier intervention.", "Read the change by decision type.", "Notice which tasks change decision and which do not."] },
+      { id: "export", part: "export", title: "The handoff", question: "How does a decision leave the tool?", text: "Two files leave the tool: a cost and benefit workbook that shows the reasoning for every changed task, and an import sheet laid out for the planning system. Checks run first. A task with no cost data, or a change that would raise expected breakdowns, is held back and listed rather than exported quietly. The export names the scenario it came from.", steps: ["Run the checks and read what was held back.", "Export the cost and benefit workbook.", "Export the import sheet for the planning system."] },
     ],
-    together: { title: "The workbench, all together", text: "The complete optimizer: scenario control, checks, the ranked task pool, lifetime curves, assessments and both exports, on a fictional asset portfolio." },
-    takeaways: ["Makes the trade between inspecting too often and too late visible as money.", "Starts the review where the saving is, not at the top of a list.", "Hands the decision to the planning system in the format it already reads."],
-    tryThis: ["Pick a task in the rankings and read its cost curve.", "Change an interval in the settings and recalculate.", "Export the scenario to Excel."],
+    together: { title: "What it changes", text: "The conversation about an interval moves from 'we have always done it this way' to a number: what this interval costs, what the best one costs, and what you are buying with the difference." },
+    takeaways: ["Puts a price on doing a task too often and on doing it too late.", "Starts the review with the few tasks that carry most of the saving.", "Hands the decision to the planning system in a format it already reads."],
+    tryThis: ["Read a task's cost curve and find its optimum.", "Compare two scenarios and count what changes.", "Follow a decision from the ranking to the export."],
     built: ["React", "TypeScript", "Web Worker", "SheetJS"],
     facts: [
       { k: "Engine", v: "Web worker" },
-      { k: "Scenarios", v: "Compared live" },
-      { k: "Export", v: "Excel" },
+      { k: "Scenarios", v: "Side by side" },
+      { k: "Output", v: "Excel workbook" },
       { k: "Records", v: "Fictional" },
     ],
-  },
-  {
-    slug: "engivault",
-    kind: "engivault",
-    no: "03",
-    name: "EngiVault",
-    short: "EngiVault",
-    line: "Forty-five engineering calculations that show their inputs, units, method and sources.",
-    year: "2024 to 2026",
-    type: "Live product",
-    accent: "#8fb0dc",
-    features: ["Live product", "Engineering calculators", "Unit handling", "Cited methods", "Interactive schematic", "Free, no account"],
-    description:
-      "A public library of engineering calculations for fluids, heat transfer, piping and more. Every calculator shows its inputs with explicit units, writes the method out, cites its sources and is checked against reference cases. An interactive process schematic links each piece of equipment to the calculation behind it.",
-    challenge:
-      "Most online calculators are black boxes: a form, a number, no way to check it. Engineers cannot use a result they cannot defend, so they rebuild the same spreadsheet every time.",
-    solution:
-      "Treat each calculation like a worked example. Inputs carry units and convert; the method is written out next to the result; sources are cited; the result updates as you type. The schematic gives the library a map, so you can start from the pump or the exchanger rather than a list.",
-    chapters: [
-      { id: "library", part: "catalog", title: "The library", question: "Where do I start?", text: "Forty-five calculations across twelve disciplines, searchable by name and filtered by discipline. Each card says what goes in and what comes out before you open it. Press slash to search from anywhere on the page.", steps: ["Type a few letters of a quantity you need.", "Filter to one discipline.", "Open a card."] },
-      { id: "calculation", part: "calculator", title: "A worked calculation", question: "Can I defend this number?", text: "Inputs carry explicit units and convert in place. The result updates as you type. Beside it, the method is written out step by step and the sources are cited, so the number can be checked by the person who has to sign it. Every calculation is verified against reference cases.", steps: ["Change an input and watch the result follow.", "Switch a unit on any input.", "Read the method before you trust the number."] },
-      { id: "units", part: "converter", title: "Units", question: "What is that in the units I use?", text: "The unit model behind every calculator, on its own. Quantities, not just units: a pressure stays a pressure whichever unit it is shown in, which is what stops a bar being multiplied by a psi somewhere in a spreadsheet.", steps: ["Pick a quantity.", "Enter a value in one unit and read it in the others.", "Use it beside any calculator."] },
-      { id: "map", part: "schematic", title: "The map", question: "Which calculation belongs to this equipment?", text: "An illustrative process loop drawn as a P&ID: vessel, pump, exchanger, control valve and their instruments. Each piece of equipment opens the calculation that describes it, so the library can be entered from the plant rather than from a list.", steps: ["Hover the pump, the exchanger, the valve.", "Read the tag and the calculation it links to.", "Open one."] },
-    ],
-    together: { title: "Open the library", text: "EngiVault is live and free, with no account. It is also the standard I hold everything else to: explicit inputs, a written method, cited sources, checked results." },
-    takeaways: ["A calculation you can defend, not a number from a black box.", "Units handled as quantities, so they cannot be mixed up.", "A map into the library, so you start from the equipment in front of you."],
-    tryThis: ["Hover the schematic and open the exchanger.", "Change a unit on any input and watch the result follow.", "Read the method before you trust the number."],
-    built: ["Next.js", "TypeScript", "SVG", "anime.js"],
-    facts: [
-      { k: "Calculations", v: "45" },
-      { k: "Disciplines", v: "12" },
-      { k: "Account", v: "None" },
-      { k: "Cost", v: "Free" },
-    ],
-    live: { href: "https://www.engivault.com", label: "Open EngiVault" },
   },
 ];
 

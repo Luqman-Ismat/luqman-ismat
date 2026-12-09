@@ -34,7 +34,7 @@ const mapRgba = (_, r, g, b, a) => {
   return to.startsWith("var") ? `color-mix(in oklab, ${to} ${Math.round(a * 100)}%, transparent)` : `color-mix(in oklab, ${to} ${Math.round(a * 100)}%, transparent)`;
 };
 
-for (const f of ["public/examples/project/app.js", "public/examples/project/scoped.css", "public/examples/inspection/app.js", "public/examples/inspection/scoped.css"]) {
+for (const f of ["public/examples/project/app.js", "public/examples/project/scoped.css"]) {
   let s = await readFile(f, "utf8");
   s = s.replace(/#([0-9a-f]{6})\b/gi, mapHex).replace(/#([0-9a-f]{3})\b(?![0-9a-f])/gi, mapHex);
   s = s.replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\s*\)/g, (m, r, g, b, a = "1") => mapRgba(m, r, g, b, a));

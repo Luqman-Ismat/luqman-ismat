@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-/* Life-cycle cost against inspection interval for a few fictional tasks:
-   failure cost falls as you inspect more often, inspection cost rises, and
+/* Life-cycle cost against task interval for a few fictional tasks:
+   breakdown cost falls as the task runs more often, task cost rises, and
    the sum has a minimum. Drag the interval and read the total. */
 const W = 640;
 const H = 300;
@@ -48,7 +48,7 @@ export function CostCurves({ variant = 0 }: { variant?: number }) {
 
   return (
     <div className="lc cc">
-      <svg ref={root} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerLeave={() => setI(best)} role="img" aria-label="Life-cycle cost against inspection interval. Total cost is lowest at about a 2.6 year interval.">
+      <svg ref={root} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerLeave={() => setI(best)} role="img" aria-label="Life-cycle cost against task interval. Total cost has a minimum, marked on the curve.">
         <g className="lc-grid">
           {[0, 100, 200, 300, 400].map((v) => (
             <g key={v}>
@@ -78,10 +78,10 @@ export function CostCurves({ variant = 0 }: { variant?: number }) {
           Interval <b>{t.toFixed(1)} y</b>
         </span>
         <span className="label">
-          Inspection <b>{Math.round(ins(t))}k</b>
+          Task cost <b>{Math.round(ins(t))}k</b>
         </span>
         <span className="label">
-          Failure risk <b>{Math.round(fail(t))}k</b>
+          Breakdown cost <b>{Math.round(fail(t))}k</b>
         </span>
         <span className="label">
           Total <b>{Math.round(tot(t))}k</b>

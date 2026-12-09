@@ -1,8 +1,6 @@
 import "@fontsource-variable/host-grotesk";
 import "@fontsource-variable/martian-mono";
 import "@/styles/globals.css";
-import "@/styles/engivault.css";
-import "@/styles/vault.css";
 import "@/styles/system.css";
 import "@/styles/products.css";
 import { Header } from "@/components/site/header";

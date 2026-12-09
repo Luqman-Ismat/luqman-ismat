@@ -76,7 +76,7 @@ export default function Home() {
           A lot of engineering runs on spreadsheets one person understands: the forecast, the hours map, the calculation everyone copies. <b>I like turning those into tools that show their method, trace every number to its source, and still make sense to the next person.</b>
         </p>
         <p className="body intro-aside" data-fade>
-          The case studies below are the longer stories: what the problem was, what I built, and what I&apos;d tell someone trying the same thing.
+          The case studies below are the longer stories: what the problem was, how I approached it, and the details that decided it.
         </p>
         <p className="body intro-aside2" data-fade data-delay="0.1">
           <Link href="/about">More about me</Link>, or the <Link href="/updates">latest updates</Link>.

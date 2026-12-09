@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Kind = "project" | "inspection";
+type Kind = "project";
 type Registry = Record<string, { mount: (el: HTMLElement, options?: { view?: number; bare?: boolean }) => () => void }>;
 declare global {
   interface Window {

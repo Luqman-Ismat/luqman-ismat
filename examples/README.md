@@ -4,7 +4,6 @@ These examples adapt user-supplied application code. All bundled operational rec
 
 ## Component provenance and scope
 
-- `inspection/`: Task Optimizer workbench, lifetime curves, rankings, contributors, asset panels, task pool, settings, search and workbook exporters. The original calculation engine and worker are in `public/examples/inspection`. Scenario service access is replaced with generated local models. Recalculation, scenario comparison, credits, gates, and Excel exports run locally.
 - `project/WbsPage.tsx`: PPC Final WBS/Gantt including zoom, columns, split panes, dependencies, baseline/projected overlays, milestones and filters. Source network reads are replaced with local rows.
 - `project/components/assignments`: original paired capacity heatmaps; wrapper provides fictional role demand, allocation and capacity scenarios.
 - `project/components/mapping` and `lib/matching.ts`: original picker, hours hierarchy and deterministic matcher; wrapper provides fictional source buckets and local review/application state.
@@ -21,7 +20,7 @@ This is a portfolio adaptation of these components, not a migration of the entir
 
 For parsing, install `parser/requirements.txt` into a Python virtual environment and provide Java 17+ through `JAVA_HOME`. Start `python examples/parser/run_local.py` (port 3188). Start the site with `DEMO_MPP_PARSER_URL=http://127.0.0.1:3188 npm run start -- --hostname 127.0.0.1 --port 3187` after building.
 
-`npm run test:source-examples` requires both running services. It runs the actual inspection worker on two scenarios and the parser→mapper→revision comparison pipeline, asserting resource extraction and dependency integrity.
+`npm run test:source-examples` requires both running services. It runs the parser→mapper→revision comparison pipeline, asserting resource extraction and dependency integrity.
 
 Deployment remains separate. The optional parser requires its own configured service; the local Flask development server is not a production server. The hosted parser needs a production process manager and upload/traffic limits before enabling public uploads. The other example views are static browser applications.
 

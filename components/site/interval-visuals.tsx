@@ -39,7 +39,7 @@ export function RankBars() {
   const t = tasks[on];
   return (
     <div className="lc">
-      <svg ref={root} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Eight fictional inspection tasks ranked by the saving available from moving to their optimum interval.">
+      <svg ref={root} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Eight fictional maintenance tasks ranked by the saving available from moving to their optimum interval.">
         {tasks.map((r, i) => {
           const y = T + i * ROW;
           const w = ((W - L - 70) * r[3]) / max;

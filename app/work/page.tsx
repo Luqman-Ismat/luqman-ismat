@@ -8,7 +8,7 @@ import { ProjectVisual } from "@/components/site/project-visual";
 
 export const metadata = {
   title: "Work",
-  description: "Case studies by Luqman Ismat: a project controls workspace, an inspection planning optimizer and the EngiVault calculator library, with the story behind each.",
+  description: "Case studies by Luqman Ismat: a project controls workspace and a maintenance interval optimizer, with the problem, the approach and the details behind each.",
   alternates: { canonical: "/work" },
 };
 
@@ -16,10 +16,10 @@ export default function WorkPage() {
   return (
     <Page>
       <header className="page-head">
-        <Title as="h1" text="Work you can open and use." pos="tl" className="page-title" />
+        <Title as="h1" text="Case studies." pos="tl" className="page-title" />
         <p className="label page-label">(Work) {String(products.length).padStart(2, "0")}</p>
         <p className="body lede" data-fade>
-          Complete applications, not screenshots. <b>Two run in your browser on fictional records</b>; one is a live public tool. Click through, change things, see what happens.
+          What the problem was, how I approached it, and the details that decided it. <b>Everything runs on fictional records</b>, drawn or mounted live in the page.
         </p>
       </header>
       <section className="sec" style={{ paddingTop: "clamp(56px, 7vw, 110px)" }} aria-label="Projects">

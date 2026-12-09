@@ -1,17 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
 import {build} from 'esbuild';
-const root=process.cwd()+'/public';let result;
-const ctx=vm.createContext({console,Blob,Response,DecompressionStream,setTimeout,fetch:async p=>new Response(fs.readFileSync(root+p.split('?')[0])),self:{postMessage:d=>{result=d}}});
-ctx.importScripts=p=>vm.runInContext(fs.readFileSync(root+p,'utf8'),ctx);
-vm.runInContext(fs.readFileSync(root+'/examples/inspection/optimizer.worker.js','utf8'),ctx);
-for(const scenario of ['1001','1002']){
- await ctx.self.onmessage({data:{scenario,requestId:1,settings:{horizon:'2034-12-01'},userLinks:{}}});
- assert.equal(result.type,'result');assert.equal(result.results.length,36);
- assert.equal(Object.values(result.bucketCounts).reduce((a,b)=>a+b,0),36);
-}
-console.log('PASS actual inspection worker: both scenarios, 36 assessments, exhaustive classification');
 const base=process.env.SITE_URL||'http://127.0.0.1:3187';
 const parsed=[];
 for(const version of [1,2]){

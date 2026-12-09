@@ -8,12 +8,7 @@ import { SectionIndex } from "@/components/site/section-index";
 import { ProductMount } from "@/components/site/product-mount";
 import { ProjectVisual } from "@/components/site/project-visual";
 import { CostCurves } from "@/components/site/cost-curves";
-import { RankBars, ScenarioCompare, SheetDraw } from "@/components/site/inspection-visuals";
-import { Calculator } from "@/components/engivault/calculator";
-import { UnitConverter } from "@/components/engivault/unit-converter";
-import { VaultCatalog } from "@/components/engivault/catalog";
-import { PlantSchematic } from "@/components/engivault/plant-schematic";
-import { catalogItems, hotspots, neighbours } from "@/lib/engivault/catalog";
+import { RankBars, ScenarioCompare, SheetDraw } from "@/components/site/interval-visuals";
 import { products, productBySlug, type Chapter } from "@/lib/products";
 
 export const dynamicParams = false;
@@ -26,17 +21,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     title: p.name,
-    description: `${p.line} A ${p.type.toLowerCase()} by Luqman Ismat, shown chapter by chapter, live.`.slice(0, 158),
+    description: `${p.line} A ${p.type.toLowerCase()} by Luqman Ismat, shown chapter by chapter.`.slice(0, 158),
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: { images: [{ url: `/og/${p.slug}.png`, width: 1200, height: 630, alt: p.name }] },
     twitter: { card: "summary_large_image", images: [`/og/${p.slug}.png`] },
   };
 }
 
-/* A chapter's live piece: a bare view of the mounted app, one of EngiVault's
-   own components, or a code-drawn visual. Never a screenshot. */
-function Live({ kind, c }: { kind: "project" | "inspection" | "engivault"; c: Chapter }) {
-  if (c.view != null && kind !== "engivault") return <ProductMount kind={kind} label={c.title} view={c.view} />;
+/* A chapter's live piece: a bare view of the mounted app or a code-drawn
+   visual. Never a screenshot. */
+function Live({ kind, c }: { kind: "project" | "intervals"; c: Chapter }) {
+  if (c.view != null && kind === "project") return <ProductMount kind="project" label={c.title} view={c.view} />;
   switch (c.part) {
     case "curves":
       return <CostCurves variant={1} />;
@@ -46,28 +41,6 @@ function Live({ kind, c }: { kind: "project" | "inspection" | "engivault"; c: Ch
       return <ScenarioCompare />;
     case "export":
       return <SheetDraw />;
-    case "catalog":
-      return (
-        <div className="vault cs-vault">
-          <VaultCatalog items={catalogItems} />
-        </div>
-      );
-    case "calculator": {
-      const n = neighbours("thermal-transport-numbers");
-      return (
-        <div className="vault cs-vault">
-          <Calculator slug="thermal-transport-numbers" prev={n.prev} next={n.next} related={[]} embedded />
-        </div>
-      );
-    }
-    case "converter":
-      return (
-        <div className="vault cs-vault">
-          <UnitConverter embedded />
-        </div>
-      );
-    case "schematic":
-      return <PlantSchematic hotspots={hotspots} initial={hotspots[2]?.id ?? null} />;
   }
   return null;
 }
@@ -198,17 +171,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   {p.together.text}
                 </p>
               </div>
-              {p.kind !== "engivault" ? (
+              {p.kind === "project" ? (
                 <div className="product-app cs-app">
                   <div className="product-app-bar">
                     <span className="label">
                       <b className="acc">(Live application)</b> Fictional data. Try: {p.tryThis[0]}
                     </span>
-                    <Link className="label" href={`/examples/${p.kind}/index.html?theme=dark`} target="_blank" data-no-curtain>
+                    <Link className="label" href="/examples/project/index.html?theme=dark" target="_blank" data-no-curtain>
                       Open full screen <span className="arrow" aria-hidden="true">↗</span>
                     </Link>
                   </div>
-                  <ProductMount kind={p.kind} label={p.name} />
+                  <ProductMount kind="project" label={p.name} />
                 </div>
               ) : (
                 <div className="cs-open">
@@ -220,9 +193,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       </li>
                     ))}
                   </ol>
-                  <Link className="btn" href={p.live!.href}>
-                    <Roll text={p.live!.label} /> <span className="arrow" aria-hidden="true">↗</span>
-                  </Link>
                 </div>
               )}
               <ul className="cs-take">
