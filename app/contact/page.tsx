@@ -41,11 +41,6 @@ export default function ContactPage() {
                   <Roll text="GitHub" />
                 </a>
               </li>
-              <li>
-                <a href={site.engivault} target="_blank" rel="noopener noreferrer">
-                  <Roll text="EngiVault" />
-                </a>
-              </li>
             </ul>
           </div>
         </aside>

@@ -51,7 +51,7 @@ const schema = {
       address: { "@type": "PostalAddress", addressLocality: "Houston", addressRegion: "TX", addressCountry: "US" },
       alumniOf: { "@type": "CollegeOrUniversity", name: "University of Houston", url: "https://www.uh.edu" },
       knowsAbout: ["Industrial engineering", "Process engineering", "Process safety", "Piping", "Project controls", "Software development"],
-      sameAs: [site.linkedin, site.github, site.engivault],
+      sameAs: [site.linkedin, site.github],
     },
     {
       "@type": "ProfilePage",

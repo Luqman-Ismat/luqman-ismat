@@ -18,7 +18,7 @@ export default function NowPage() {
         <Title as="h1" text="Now" pos="tl" className="page-title" />
         <p className="label page-label">(Current projects) Updated {formatUpdateDate(nowUpdated)}</p>
         <p className="body lede" data-fade>
-          What I&apos;m building outside the day job, and why. <b>Some of it is live, some of it is still an idea.</b>
+          What I&apos;m building outside the day job, and why. <b>Updated when it changes.</b>
         </p>
       </header>
       <section className="sec" style={{ paddingTop: "clamp(48px, 6vw, 96px)" }}>

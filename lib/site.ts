@@ -7,7 +7,6 @@ export const site = {
   phoneHref: "tel:+18326796731",
   linkedin: "https://www.linkedin.com/in/luqman-ismat/",
   github: "https://github.com/Luqman-Ismat",
-  engivault: "https://www.engivault.com",
   description:
     "Luqman Ismat is an industrial engineer in Houston. Process engineering, process safety, piping and project controls, and the software he builds around that work.",
 };

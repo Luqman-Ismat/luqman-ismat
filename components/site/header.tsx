@@ -93,7 +93,6 @@ export function Header() {
       items: [
         { label: "LinkedIn", href: site.linkedin },
         { label: "GitHub", href: site.github },
-        { label: "EngiVault", href: site.engivault },
       ],
     },
   ];

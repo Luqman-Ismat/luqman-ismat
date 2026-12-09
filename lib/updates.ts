@@ -6,13 +6,7 @@ export const updates: Update[] = [
   {
     date: "2026-12-08",
     title: "This site is personal again",
-    text: "I rebuilt luqmanismat.com around the work itself: the case studies, what I am building now, and notes like this one.",
-  },
-  {
-    date: "2026-12-08",
-    title: "EngiVault has its own address",
-    text: "The calculator library lives at engivault.com now, with a developer API. Old /engivault links on this site forward there.",
-    href: "https://www.engivault.com",
+    text: "I rebuilt luqmanismat.com around the work itself: the case studies, what I am building now, and notes like this one. Products and custom work are moving to TEN21 Labs.",
   },
 ];
 

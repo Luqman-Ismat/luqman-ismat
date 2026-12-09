@@ -51,11 +51,6 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={site.engivault} target="_blank" rel="noopener noreferrer">
-                  <Roll text="EngiVault" />
-                </a>
-              </li>
-              <li>
                 <span>Houston, Texas</span>
               </li>
             </ul>

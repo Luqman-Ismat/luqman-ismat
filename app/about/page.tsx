@@ -37,7 +37,7 @@ export default function About() {
             Industrial engineer from the University of Houston. <b>I started in process engineering and process safety, moved into reliability data and project controls, and kept writing software to make that work less tedious.</b>
           </p>
           <p className="body" data-fade>
-            The software started as a way to stop re-keying the same numbers every week. It turned into the projects on this site: a project controls workspace that traces every number to its record, a maintenance interval optimizer, and EngiVault, a library of calculations that show their work.
+            The software started as a way to stop re-keying the same numbers every week. It turned into the case studies on this site: a project controls workspace that traces every number to its record, and a maintenance interval optimizer.
           </p>
           <div className="action-row">
             <Link className="btn" href="/work">
@@ -58,7 +58,7 @@ export default function About() {
             ["Disciplines worked", "Process, safety, piping, reliability, controls, risk"],
             ["Case studies", "2"],
             ["Degree", "Industrial engineering, UH"],
-            ["Building now", "EngiVault"],
+            ["Building now", "TEN21 Labs"],
           ].map(([k, v], i) => (
             <div key={k} data-fade data-delay={i * 0.06}>
               <dt className="label">{k}</dt>
@@ -104,7 +104,7 @@ export default function About() {
         <ul className="how">
           {[
             ["Know the answer before you build", "A safety review starts by stating what must be true at the end. I write down what done looks like before I write any code."],
-            ["Check it against something", "Every calculator on EngiVault is checked against reference cases. Every integration logs what it moved. If a result cannot be checked, it is not finished."],
+            ["Check it against something", "Every calculation I write is checked against reference cases. Every integration logs what it moved. If a result cannot be checked, it is not finished."],
             ["Leave notes the next person can follow", "Procedures outlive the people who wrote them. Whatever I build gets notes plain enough that someone else could pick it up."],
             ["Show the method", "A number nobody can check is a guess. Calculations show their inputs, units and sources; dashboards open the records behind each figure."],
           ].map(([t, d], i) => (
