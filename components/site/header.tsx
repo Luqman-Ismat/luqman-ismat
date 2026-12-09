@@ -79,13 +79,12 @@ export function Header() {
   }, [open]);
 
   const groups = [
-    { label: "(Navigation)", items: [{ label: "Home", href: "/" }, ...primaryNav, { label: "Start a project", href: "/contact" }] },
+    { label: "(Navigation)", items: [{ label: "Home", href: "/" }, ...primaryNav, { label: "Contact", href: "/contact" }] },
     {
       label: "(Contact)",
       small: true,
       items: [
         { label: site.email, href: `mailto:${site.email}` },
-        { label: site.phone, href: site.phoneHref },
       ],
     },
     {
@@ -94,6 +93,7 @@ export function Header() {
       items: [
         { label: "LinkedIn", href: site.linkedin },
         { label: "GitHub", href: site.github },
+        { label: "EngiVault", href: site.engivault },
       ],
     },
   ];
@@ -101,9 +101,9 @@ export function Header() {
   return (
     <>
       <header className={`hdr${compact && !open ? " is-hidden" : ""}${light && !open ? " is-light" : ""}`}>
-        <Link href="/" className="hdr-mark" aria-label="TEN21 Consulting, home">
-          <span>TEN21</span>
-          <span className="label">(Consulting)</span>
+        <Link href="/" className="hdr-mark" aria-label="Luqman Ismat, home">
+          <span>ISMAT</span>
+          <span className="label">(Luqman)</span>
         </Link>
         <nav className="hdr-nav" aria-label="Primary">
           {primaryNav.map((l) => (
@@ -119,7 +119,7 @@ export function Header() {
           ))}
         </nav>
         <Link href="/contact" className="hdr-cta" aria-current={path === "/contact" ? "page" : undefined}>
-          <Roll text="Start a project" />
+          <Roll text="Say hello" />
           <span className="arrow" aria-hidden="true">↗</span>
         </Link>
         <button

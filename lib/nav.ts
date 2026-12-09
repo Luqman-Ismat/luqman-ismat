@@ -1,8 +1,9 @@
 export type NavLink = { label: string; href: string };
 
 export const primaryNav: NavLink[] = [
-  { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
+  { label: "Now", href: "/now" },
+  { label: "Updates", href: "/updates" },
   { label: "Journal", href: "/blog" },
   { label: "About", href: "/about" },
 ];

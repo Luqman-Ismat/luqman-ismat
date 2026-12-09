@@ -170,7 +170,7 @@ export function Calculator({ slug, prev, next, related, embedded = false }: { sl
   return (
     <div className="site-container vault-tool">
       <nav className="vault-crumbs" aria-label="Breadcrumb">
-        <Link href="/engivault">EngiVault</Link>
+        <Link href="https://www.engivault.com">EngiVault</Link>
         <span aria-hidden="true">/</span>
         <span>{config.category}</span>
       </nav>
@@ -180,8 +180,8 @@ export function Calculator({ slug, prev, next, related, embedded = false }: { sl
           <H className="vault-tool-title">{config.title}</H>
         </div>
         <div className="vault-step">
-          <Link href={`/engivault/calculators/${prev.slug}`} aria-label={`Previous: ${prev.title}`}>←</Link>
-          <Link href={`/engivault/calculators/${next.slug}`} aria-label={`Next: ${next.title}`}>→</Link>
+          <Link href={`https://www.engivault.com/calculators/${prev.slug}`} aria-label={`Previous: ${prev.title}`}>←</Link>
+          <Link href={`https://www.engivault.com/calculators/${next.slug}`} aria-label={`Next: ${next.title}`}>→</Link>
         </div>
       </header>
 
@@ -265,7 +265,7 @@ export function Calculator({ slug, prev, next, related, embedded = false }: { sl
           <p className="section-label"><span>(03)</span>More in {config.category}</p>
           <div>
             {related.map((r) => (
-              <Link key={r.slug} href={`/engivault/calculators/${r.slug}`} className="vault-card">
+              <Link key={r.slug} href={`https://www.engivault.com/calculators/${r.slug}`} className="vault-card">
                 <span className="vault-card-cat">{r.category}</span>
                 <h3>{r.title}</h3>
                 <span className="vault-card-io"><b>{r.inputs}</b> in <i aria-hidden="true">→</i> <b>{r.results}</b> out</span>

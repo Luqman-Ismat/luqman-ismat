@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export type CatalogItem = { slug: string; title: string; category: string; inputs: number; results: number; lead: string };
 
-const href = (slug: string) => (slug === "unit-converter" ? "/engivault/unit-converter" : `/engivault/calculators/${slug}`);
+const href = (slug: string) => `https://www.engivault.com/calculators/${slug}`;
 
 /* Searchable, keyboard-driven library. "/" or ⌘K focuses search; arrow keys
    move through results; Enter opens the highlighted tool. */

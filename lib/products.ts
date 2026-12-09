@@ -31,7 +31,6 @@ export type Product = {
   tryThis: string[];
   built: string[];
   facts: { k: string; v: string }[];
-  services: string[];
   live?: { href: string; label: string };
 };
 
@@ -74,7 +73,6 @@ export const products: Product[] = [
       { k: "Records", v: "Fictional" },
       { k: "Runs", v: "In the browser" },
     ],
-    services: ["visuals", "dashboards", "integrations"],
   },
   {
     slug: "inspection-planning",
@@ -109,7 +107,6 @@ export const products: Product[] = [
       { k: "Export", v: "Excel" },
       { k: "Records", v: "Fictional" },
     ],
-    services: ["engineering", "visuals", "automation"],
   },
   {
     slug: "engivault",
@@ -134,7 +131,7 @@ export const products: Product[] = [
       { id: "units", part: "converter", title: "Units", question: "What is that in the units I use?", text: "The unit model behind every calculator, on its own. Quantities, not just units: a pressure stays a pressure whichever unit it is shown in, which is what stops a bar being multiplied by a psi somewhere in a spreadsheet.", steps: ["Pick a quantity.", "Enter a value in one unit and read it in the others.", "Use it beside any calculator."] },
       { id: "map", part: "schematic", title: "The map", question: "Which calculation belongs to this equipment?", text: "An illustrative process loop drawn as a P&ID: vessel, pump, exchanger, control valve and their instruments. Each piece of equipment opens the calculation that describes it, so the library can be entered from the plant rather than from a list.", steps: ["Hover the pump, the exchanger, the valve.", "Read the tag and the calculation it links to.", "Open one."] },
     ],
-    together: { title: "Open the library", text: "EngiVault is live and free, with no account. It is also the standard every client tool is held to: explicit inputs, a written method, cited sources, checked results." },
+    together: { title: "Open the library", text: "EngiVault is live and free, with no account. It is also the standard I hold everything else to: explicit inputs, a written method, cited sources, checked results." },
     takeaways: ["A calculation you can defend, not a number from a black box.", "Units handled as quantities, so they cannot be mixed up.", "A map into the library, so you start from the equipment in front of you."],
     tryThis: ["Hover the schematic and open the exchanger.", "Change a unit on any input and watch the result follow.", "Read the method before you trust the number."],
     built: ["Next.js", "TypeScript", "SVG", "anime.js"],
@@ -144,8 +141,7 @@ export const products: Product[] = [
       { k: "Account", v: "None" },
       { k: "Cost", v: "Free" },
     ],
-    services: ["engineering", "visuals", "websites"],
-    live: { href: "/engivault", label: "Open EngiVault" },
+    live: { href: "https://www.engivault.com", label: "Open EngiVault" },
   },
 ];
 

@@ -15,7 +15,6 @@ import { VaultCatalog } from "@/components/engivault/catalog";
 import { PlantSchematic } from "@/components/engivault/plant-schematic";
 import { catalogItems, hotspots, neighbours } from "@/lib/engivault/catalog";
 import { products, productBySlug, type Chapter } from "@/lib/products";
-import { services } from "@/lib/services";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     title: p.name,
-    description: `${p.line} A ${p.type.toLowerCase()} by TEN21 Consulting, shown chapter by chapter, live.`.slice(0, 158),
+    description: `${p.line} A ${p.type.toLowerCase()} by Luqman Ismat, shown chapter by chapter, live.`.slice(0, 158),
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: { images: [{ url: `/og/${p.slug}.png`, width: 1200, height: 630, alt: p.name }] },
     twitter: { card: "summary_large_image", images: [`/og/${p.slug}.png`] },
@@ -237,27 +236,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </section>
           </div>
         </div>
-
-        <section className="sec cs-end" aria-label="Related services">
-          <p className="label">(Related services)</p>
-          <ul className="cs-related">
-            {p.services.map((id) => {
-              const s = services.find((x) => x.id === id)!;
-              return (
-                <li key={id}>
-                  <Link href={`/services#${id}`}>
-                    <span className="label">({s.no})</span>
-                    <Roll text={s.name} />
-                    <span className="arrow" aria-hidden="true">↗</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <Link className="btn" href={`/contact?service=${p.services[0]}&package=${encodeURIComponent(p.name)}`}>
-            <Roll text="Start a project like this" /> <span className="arrow" aria-hidden="true">↗</span>
-          </Link>
-        </section>
 
         <Link href={`/work/${next.slug}`} className="cs-next" style={{ "--accent": next.accent } as CSSProperties}>
           <div className="cs-next-vis" aria-hidden="true">

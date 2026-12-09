@@ -44,7 +44,7 @@ export function UnitConverter({ embedded = false }: { embedded?: boolean } = {})
   return (
     <div className="site-container vault-tool vault-convert">
       <nav className="vault-crumbs" aria-label="Breadcrumb">
-        <Link href="/engivault">EngiVault</Link>
+        <Link href="https://www.engivault.com">EngiVault</Link>
         <span aria-hidden="true">/</span>
         <span>Utilities</span>
       </nav>

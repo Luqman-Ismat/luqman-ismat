@@ -85,7 +85,7 @@ export function BlogPostLayout({ title, description, content, date, category = "
             <aside className="art-author" data-fade>
               <p className="label">(Written by)</p>
               <p className="h-m">Luqman Ismat</p>
-              <p className="body">Industrial engineer, founder of TEN21 Consulting. Process engineering, process safety and project controls, then the software around them.</p>
+              <p className="body">Industrial engineer in Houston. Process engineering, process safety and project controls, then the software around them.</p>
               <div className="action-row">
                 <Link className="btn ghost" href="/about">About</Link>
                 <Link className="btn" href="/contact">Need this done? <span className="arrow" aria-hidden="true">↗</span></Link>

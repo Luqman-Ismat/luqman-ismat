@@ -8,7 +8,7 @@ import { CareerTimeline } from "@/components/site/career-timeline";
 export const metadata = {
   title: "About Luqman Ismat",
   description:
-    "Luqman Ismat is an industrial engineer in Houston and the founder of TEN21 Consulting. Process engineering, process safety, project controls and the software around them.",
+    "Luqman Ismat is an industrial engineer in Houston. Process engineering, process safety, piping, project controls and the software around them.",
   alternates: { canonical: "/about" },
 };
 
@@ -24,7 +24,7 @@ export default function About() {
     <Page>
       <header className="page-head">
         <Title as="h1" text="Luqman Ismat" pos="tl" className="page-title" />
-        <p className="label page-label">(About) Founder, TEN21 Consulting</p>
+        <p className="label page-label">(About) Industrial engineer, Houston</p>
       </header>
 
       <section className="sec about-hero" style={{ paddingTop: "clamp(48px, 6vw, 96px)" }}>
@@ -37,11 +37,11 @@ export default function About() {
             Industrial engineer from the University of Houston. <b>I started in process engineering and process safety, moved into reliability data and project controls, and kept writing software to make that work less tedious.</b>
           </p>
           <p className="body" data-fade>
-            TEN21 Consulting is that habit turned outward. The same care that goes into a safety review or a cost forecast goes into a booking page, a payment flow or a dashboard: know what the result has to be, check it, and leave notes the next person can follow.
+            The software started as a way to stop re-keying the same numbers every week. It turned into the projects on this site: a project controls workspace, an inspection planning tool and EngiVault, a library of calculations that show their work.
           </p>
           <div className="action-row">
-            <Link className="btn" href="/contact">
-              <Roll text="Start a project" /> <span className="arrow" aria-hidden="true">↗</span>
+            <Link className="btn" href="/work">
+              <Roll text="See the work" /> <span className="arrow" aria-hidden="true">↗</span>
             </Link>
             <a className="btn ghost" href="https://www.linkedin.com/in/luqman-ismat/" target="_blank" rel="noopener noreferrer">
               <Roll text="LinkedIn" />
@@ -56,9 +56,9 @@ export default function About() {
             ["Based", "Houston"],
             ["Engineering since", "2022"],
             ["Disciplines worked", "Process, safety, piping, reliability, controls, risk"],
-            ["Products in the portfolio", "3"],
+            ["Case studies", "3"],
             ["Degree", "Industrial engineering, UH"],
-            ["Works with", "Businesses anywhere"],
+            ["Building now", "EngiVault"],
           ].map(([k, v], i) => (
             <div key={k} data-fade data-delay={i * 0.06}>
               <dt className="label">{k}</dt>
@@ -103,10 +103,10 @@ export default function About() {
         <SectionHead label="(How I work)" id="how-title" title="Habits from the plant, kept for the keyboard." pos="tl" />
         <ul className="how">
           {[
-            ["Know the answer before you build", "A safety review starts by stating what must be true at the end. So does a booking page. The scope says what done looks like, in writing, before a line is written."],
+            ["Know the answer before you build", "A safety review starts by stating what must be true at the end. I write down what done looks like before I write any code."],
             ["Check it against something", "Every calculator on EngiVault is checked against reference cases. Every integration logs what it moved. If a result cannot be checked, it is not finished."],
-            ["Leave notes the next person can follow", "Procedures outlive the people who wrote them. Your site, your automation and your dashboard come with notes plain enough that someone else could pick them up."],
-            ["One person, start to handoff", "You talk to the person who designs it, builds it and fixes it. Nothing is handed off blind between a salesperson, a designer and a developer."],
+            ["Leave notes the next person can follow", "Procedures outlive the people who wrote them. Whatever I build gets notes plain enough that someone else could pick it up."],
+            ["Show the method", "A number nobody can check is a guess. Calculations show their inputs, units and sources; dashboards open the records behind each figure."],
           ].map(([t, d], i) => (
             <li key={t} data-fade data-delay={i * 0.08}>
               <span className="label">(0{i + 1})</span>
@@ -133,28 +133,14 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sec name-note" aria-labelledby="name-title">
-        <p className="zips" aria-hidden="true">
-          770<span>10</span>
-          <br />
-          770<span>21</span>
-        </p>
-        <div className="body">
-          <p className="label" id="name-title" style={{ marginBottom: 12 }}>
-            (The name)
-          </p>
-          TEN21 comes from two Houston ZIP codes: 77010, downtown, and 77021, just southeast of it. It is a Houston shop first, working with businesses anywhere.
-        </div>
-      </section>
-
       <section className="sec close" aria-labelledby="close-title">
         <div className="close-row">
-          <Title id="close-title" text="Let's talk about the job." pos="tl" className="close-title" />
+          <Title id="close-title" text="Say hello." pos="tl" className="close-title" />
           <div className="close-side">
-            <p className="body">You&apos;ll work with me from the first call to the handoff.</p>
+            <p className="body">Email is the best way to reach me. I read everything.</p>
             <div className="action-row">
               <Link className="btn" href="/contact">
-                <Roll text="Start a project" /> <span className="arrow" aria-hidden="true">↗</span>
+                <Roll text="Contact" /> <span className="arrow" aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>

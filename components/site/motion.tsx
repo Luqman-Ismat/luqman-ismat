@@ -237,7 +237,7 @@ export function Motion() {
         }
       });
 
-      // the TEN21 wordmark: built from pieces on arrival, taken apart on the way down
+      // the wordmark: built from pieces on arrival, taken apart on the way down
       const word = document.querySelector<HTMLElement>("[data-word]");
       if (word) {
         const letters = word.querySelectorAll<HTMLElement>(".slot > span");
@@ -326,7 +326,7 @@ export function Motion() {
 
   return (
     <div ref={curtain} className="curtain" aria-hidden="true">
-      <span className="label">TEN21 Consulting</span>
+      <span className="label">Luqman Ismat</span>
     </div>
   );
 }

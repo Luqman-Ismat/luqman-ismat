@@ -12,13 +12,13 @@ export default function NotFound() {
         <Title as="h1" text="Nothing here." pos="tl" className="page-title" />
         <p className="label page-label">(404)</p>
         <div className="lede">
-          <p className="body">This page may have moved. The services and the journal are still where you left them.</p>
+          <p className="body">This page may have moved. The work and the journal are still where you left them.</p>
           <div className="action-row">
             <Link className="btn" href="/">
               <Roll text="Home" />
             </Link>
-            <Link className="btn ghost" href="/services">
-              <Roll text="Services" />
+            <Link className="btn ghost" href="/work">
+              <Roll text="Work" />
             </Link>
           </div>
         </div>

@@ -8,7 +8,7 @@ import { ProjectVisual } from "@/components/site/project-visual";
 
 export const metadata = {
   title: "Work",
-  description: "Projects by Luqman Ismat at TEN21: a project controls workspace, an inspection planning optimizer and the EngiVault calculator library. Open and use them.",
+  description: "Case studies by Luqman Ismat: a project controls workspace, an inspection planning optimizer and the EngiVault calculator library, with the story behind each.",
   alternates: { canonical: "/work" },
 };
 
@@ -54,12 +54,12 @@ export default function WorkPage() {
       </section>
       <section className="sec close" aria-labelledby="close-title">
         <div className="close-row">
-          <Title id="close-title" text="Want one of these for your business?" pos="tl" className="close-title" />
+          <Title id="close-title" text="What's next?" pos="tl" className="close-title" />
           <div className="close-side">
-            <p className="body">The same care, applied to your process, your data and your people.</p>
+            <p className="body">These are finished. Here is what I&apos;m working on now.</p>
             <div className="action-row">
-              <Link className="btn" href="/contact">
-                <Roll text="Start a project" /> <span className="arrow" aria-hidden="true">↗</span>
+              <Link className="btn" href="/now">
+                <Roll text="Now" /> <span className="arrow" aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>

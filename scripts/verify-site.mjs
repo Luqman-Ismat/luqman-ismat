@@ -12,19 +12,12 @@ const posts = [
 ];
 const routes = [
   "/",
-  "/services",
   "/work",
   "/work/project-controls",
   "/work/inspection-planning",
-  "/engivault",
-  "/engivault/unit-converter",
-  ...Object.keys(
-    JSON.parse(
-      await readFile(
-        new URL("../.next/prerender-manifest.json", import.meta.url),
-      ),
-    ).routes,
-  ).filter((path) => path.startsWith("/engivault/calculators/")),
+  "/work/engivault",
+  "/now",
+  "/updates",
   "/about",
   "/blog",
   "/contact",
@@ -75,15 +68,15 @@ for (const path of seen) {
   assert.ok(res.ok, path + " internal link");
 }
 for (const [from, to] of [
-  ["/controls", "/services#engineering"],
-  ["/integrations", "/services#integrations"],
-  ["/engineering", "/services#engineering"],
+  ["/controls", "/work"],
+  ["/integrations", "/work"],
+  ["/engineering", "/work"],
   ["/ten21", "/"],
   ["/ten21/sample", "/"],
-  ["/consulting", "/services"],
-  ["/consulting/sample", "/services"],
+  ["/consulting", "/about"],
+  ["/consulting/sample", "/about"],
   ["/projects", "/work"],
-  ["/projects/engivault", "/engivault"],
+  ["/projects/engivault", "/work/engivault"],
   ["/projects/field-01", "/"],
   ["/projects/innovari", "/work"],
   ["/demos", "/work"],

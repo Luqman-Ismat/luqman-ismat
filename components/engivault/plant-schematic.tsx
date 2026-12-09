@@ -10,7 +10,7 @@ function Hot({ id, children, labelAt, bubble, spots, active, onActive }: HotProp
   const h = spots.find((x) => x.id === id)!;
   return (
     <Link
-      href={`/engivault/calculators/${h.slug}`}
+      href={`https://www.engivault.com/calculators/${h.slug}`}
       className={active === id ? "pid-hot is-active" : "pid-hot"}
       onPointerEnter={() => onActive(id)}
       onPointerLeave={() => onActive(null)}

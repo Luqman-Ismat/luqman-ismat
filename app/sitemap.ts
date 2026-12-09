@@ -1,4 +1,3 @@
-import { calculators } from "@/lib/engivault/calculator-data";
 import { getArticles } from "@/lib/articles";
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
@@ -6,15 +5,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...[
       "",
-      "/services",
       "/work",
       "/work/project-controls",
       "/work/inspection-planning",
-      "/engivault",
-      "/engivault/unit-converter",
-      ...Object.keys(calculators).map(
-        (slug) => `/engivault/calculators/${slug}`,
-      ),
+      "/work/engivault",
+      "/now",
+      "/updates",
       "/about",
       "/blog",
       "/contact",

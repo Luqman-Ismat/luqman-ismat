@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TEN21 Consulting",
-    short_name: "TEN21",
-    description: "Websites, payments, automation, knowledge bases, dashboards and integrations. Houston.",
+    name: "Luqman Ismat",
+    short_name: "Luqman Ismat",
+    description: "Luqman Ismat, industrial engineer in Houston: case studies, current projects and updates.",
     start_url: "/",
     display: "browser",
     background_color: "#0b0b0a",
