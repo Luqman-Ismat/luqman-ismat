@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/luqman-ismat/",
   github: "https://github.com/Luqman-Ismat",
   description:
-    "TEN21 Consulting is Luqman Ismat's technical shop in Houston: websites and apps, payments and booking, AI automation, company knowledge bases, dashboards and integrations.",
+    "TEN21 Consulting is Luqman Ismat's engineering software shop in Houston: calculation tools, project controls dashboards, forecasting, automation and integrations for industrial teams.",
 };
 
 /* Keys used by /contact?service=... ; values are what the form shows. */

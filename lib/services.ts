@@ -17,7 +17,7 @@ export type Service = {
   faq: { q: string; a: string }[];
 };
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
     id: "websites",
     no: "01",
@@ -190,9 +190,9 @@ export const services: Service[] = [
     no: "08",
     name: "Engineering tools & project controls",
     short: "Engineering",
-    line: "Calculations, schedules and controls for industrial teams.",
+    line: "Calculations, schedules, cost and forecast tools for industrial teams.",
     detail:
-      "Built by an industrial engineer who has done process, safety and piping work and run project controls. Calculations show their units, method and sources.",
+      "Built by an industrial engineer who has done process, safety and piping work and run project controls on capital projects. Calculations show their units, method and sources. Forecasts trace every number back to the record it came from.",
     deliverables: [
       "Calculators with explicit units and cited methods",
       "Schedules and WBS in Primavera P6 or InEight",
@@ -209,6 +209,13 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/* Engineering-first order. Numbers follow the order so the lists read 01, 02, 03. */
+const order: Service["id"][] = ["engineering", "dashboards", "integrations", "automation", "knowledge", "visuals", "websites", "payments"];
+export const services: Service[] = order.map((id, i) => ({
+  ...allServices.find((s) => s.id === id)!,
+  no: String(i + 1).padStart(2, "0"),
+}));
 
 export const startingPoints = [
   {
