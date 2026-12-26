@@ -48,7 +48,7 @@ function settle() {
   const s = where(); if (s === part) return; part = s; root.dataset.tone = s.dataset.toneTo; root.classList.toggle('on-end', s.id === 'contact'); root.classList.toggle('past', !s.classList.contains('film'));
   if (!still && bg.dataset.now !== s.dataset.motif) { bg.dataset.now = s.dataset.motif;  TEN21Bg.mount(bg, s.dataset.motif, { strength: 1, cursor: soft ? 'off' : 'on' }); }
   $('.reel')?.classList.toggle('on', s.classList.contains('film'));
-  const v = $('#sign'); if (v && s.id === 'contact' && !still) { v.loop = false; v.src = `assets/sign${size}.mp4`; v.play().catch(() => {}); v.onended = () => { v.src = `assets/rest-name${size}.mp4`; v.loop = true; v.onended = null; v.play().catch(() => {}); }; } else if (v) v.pause();
+  const v = $('#sign'); if (v && s.id === 'contact' && !still) { v.loop = false; v.src = `assets/film/sign${size}.mp4`; v.play().catch(() => {}); v.onended = () => { v.src = `assets/film/rest-name${size}.mp4`; v.loop = true; v.onended = null; v.play().catch(() => {}); }; } else if (v) v.pause();
 }
 
 /* ---------- the film: it always plays, forward or back, toward the stop the page is at. It is never dragged frame by frame ---------- */
@@ -71,7 +71,7 @@ function film() {
   }
   // each stop has its own film of the machine at rest. It starts on the very picture the film stops on, and lies over it
   const rest = NAMES.map(n => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.className = 'rest'; cam.append(v); return v; }); let live = -1;
-  const load = i => { const v = rest[i]; if (v && !v.src) { v.src = `assets/rest-${NAMES[i]}${size}.mp4`; v.preload = 'auto'; } };
+  const load = i => { const v = rest[i]; if (v && !v.src) { v.src = `assets/film/rest-${NAMES[i]}${size}.mp4`; v.preload = 'auto'; } };
   function sleep(i) { if (live === i) return; const o = rest[live]; live = i; if (o) { o.classList.remove('on'); setTimeout(() => { if (o !== rest[live]) o.pause(); }, 380); } const v = rest[i]; if (!v) return; load(i); v.currentTime = 0; v.play().then(() => v.requestVideoFrameCallback(() => { if (live === i) v.classList.add('on'); })).catch(() => {}); }
   function loop(t) {
     const dt = Math.min(.05, (t - last) / 1000), e = 1 - Math.exp(-dt * 3.5); last = t; x += (mx - x) * e; y += (my - y) * e; drive();
@@ -88,7 +88,7 @@ function film() {
     if (!ok) pic.src = `assets/${NAMES[i]}.jpg`; go();
   }
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', () => { at = -1; scroll(); }); addEventListener('pointermove', e => { if (soft || e.pointerType === 'touch') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  fwd.addEventListener('canplay', () => { if (ok) return; ok = true; const i = step(); if (i) fwd.currentTime = T[i]; use(fwd); rev.src = `assets/back${size}.mp4`; rev.preload = 'auto'; rev.load(); go(); }, { once: true }); fwd.addEventListener('error', () => { ok = false; }); fwd.src = `assets/film${size}.mp4`; scroll();
+  fwd.addEventListener('canplay', () => { if (ok) return; ok = true; const i = step(); if (i) fwd.currentTime = T[i]; use(fwd); rev.src = `assets/film/back${size}.mp4`; rev.preload = 'auto'; rev.load(); go(); }, { once: true }); fwd.addEventListener('error', () => { ok = false; }); fwd.src = `assets/film/film${size}.mp4`; scroll();
   parts_(() => at, () => !ok || !now || (!swapping && Math.abs(T[at] - time()) < .45));
   window.__film = { get t() { return time(); }, T, get at() { return at; }, get dir() { return now === rev ? -1 : 1; } };
 }

@@ -7,7 +7,7 @@ const send = (method, params = {}) => new Promise(r => { cb[++id] = r; ws.send(J
 const wheel = d => send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 400, deltaX: 0, deltaY: d }), mouse = d => wheel(d * 100), pad = async d => { for (let i = 0; i < 45; i++) { await wheel(d * Math.max(1, 60 * Math.exp(-i / 10))); await wait(16); } };
 const state = () => run("({at:__film.at,y:Math.round(scrollY),off:+(__film.T[__film.at]-__film.t).toFixed(2),writing:Math.round(document.getElementById('writing').getBoundingClientRect().top)})"), log = async n => console.log(n.padEnd(34), JSON.stringify(await state()));
 try {
-  await send('Runtime.enable'); await send('Page.enable'); await send('Page.navigate', { url: 'http://localhost:3206/index.html' }); await wait(5500); await log('start');
+  await send('Runtime.enable'); await send('Page.enable'); await send('Page.navigate', { url: (process.env.SITE || 'http://localhost:3206/') + 'index.html' }); await wait(5500); await log('start');
   await run("window.g=[];window.p=[];let L=performance.now();(function f(n){g.push(n-L);L=n;requestAnimationFrame(f)})(L);for(const v of document.querySelectorAll('.cam video'))(function f(n){if(n&&v.classList.contains('now')&&!v.paused)p.push(n);v.requestVideoFrameCallback(f)})()");
   await mouse(1); await wait(700); await mouse(1); await mouse(1); await log('mouse push + 2 while playing'); await wait(3000); await log('  rest');
   await pad(1); await wait(3000); await log('trackpad push'); await pad(1); await wait(3000); await log('trackpad push'); await pad(-1); await wait(3400); await log('trackpad back');

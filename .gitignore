@@ -10,3 +10,6 @@ shots/*.png
 .wrangler/
 node_modules/
 dist/
+.cloudflare/
+.dev.vars*
+worker/sizes.json

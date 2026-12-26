@@ -8,7 +8,7 @@ const send = (method, params = {}) => new Promise(r => { cb[++id] = r; ws.send(J
 const snap = async n => { const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88 }); writeFileSync(join(dir, n + '.jpg'), Buffer.from(r.data, 'base64')); };
 try {
   await send('Page.enable'); await send('Runtime.enable'); await send('Emulation.setDeviceMetricsOverride', { width: +W, height: +H, deviceScaleFactor: 1, mobile: +W < 800 });
-  const url = 'http://localhost:3206/' + (process.env.PAGE || 'index.html'), open = async q => { await send('Page.navigate', { url: url + q + (process.env.REC ? (q ? '&' : '?') + 'rec' : '') }); for (let i = 0; i < 40; i++) { await wait(200); if (await run('document.documentElement.dataset.ready')) break; } await wait(700); };
+  const url = (process.env.SITE || 'http://localhost:3206/') + (process.env.PAGE || 'index.html'), open = async q => { await send('Page.navigate', { url: url + q + (process.env.REC ? (q ? '&' : '?') + 'rec' : '') }); for (let i = 0; i < 40; i++) { await wait(200); if (await run('document.documentElement.dataset.ready')) break; } await wait(700); };
   let live = false;
   for (const w of what) {
     if (w.startsWith('film=')) {   // records the scene to numbered PNGs
