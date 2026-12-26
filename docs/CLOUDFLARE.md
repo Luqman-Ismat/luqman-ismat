@@ -1,6 +1,6 @@
 # Moving luqmanismat.com from Vercel to Cloudflare
 
-**Moved 25 December 2026.** luqmanismat.com is served from Cloudflare: the `www` route, the redirect rule for the bare domain, and the proxy on both records are on. Of the zone settings in step 4, none was changed. Vercel is untouched and is the way back. Each step that changes something public needs the owner's word.
+**Moved 26 December 2026.** luqmanismat.com is served from Cloudflare: the `www` route, the redirect rule for the bare domain, and the proxy on both records are on. Of the zone settings in step 4, none was changed. Vercel is untouched and is the way back. Each step that changes something public needs the owner's word.
 
 ## Where it stood before the move
 
