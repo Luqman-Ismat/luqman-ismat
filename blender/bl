@@ -1,0 +1,3 @@
+#!/bin/zsh
+# one Blender at a time, low priority
+exec /usr/bin/lockf -k -t 7200 /private/tmp/luqman-blender.lock /usr/bin/nice -n 10 /opt/homebrew/bin/blender "$@"
