@@ -11,3 +11,5 @@ Personal site: a scroll-driven film of the career, the resume and the blog. Plai
 Preview: `node serve.mjs`, then http://localhost:3206
 
 Pages in `public/` are marked `noindex`; the build replaces that with the search and share tags.
+
+`blender/finish.sh <folder>` makes the films at 30 pictures a second, `blender/sixty.sh <folder>` the two scroll films at 60. The page picks 60 where the browser can show it.

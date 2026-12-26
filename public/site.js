@@ -54,8 +54,8 @@ function settle() {
 /* ---------- the film: it always plays, forward or back, toward the stop the page is at. It is never dragged frame by frame ---------- */
 const size = innerWidth * devicePixelRatio > 2100 ? '-4k' : '';
 // 60 pictures a second where the browser can show them; 30 where it draws without the graphics chip or the decoder is slow
-const SIXTY = false; // the 60-a-second films are there
-let quick = !SIXTY || still || soft || !$('.film') ? '' : await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.640034"', width: size ? 3840 : 1920, height: size ? 1800 : 900, bitrate: size ? 12e6 : 5e6, framerate: 60 } }).then(q => q.supported && q.smooth ? '-60' : '', () => '') ?? '';
+// blender/sixty.sh makes the 60-a-second films
+let quick = still || soft || !$('.film') ? '' : await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.640034"', width: size ? 3840 : 1920, height: size ? 1800 : 900, bitrate: size ? 12e6 : 5e6, framerate: 60 } }).then(q => q.supported && q.smooth ? '-60' : '', () => '') ?? '';
 const NAMES = ['name', 'process', 'piping', 'tracking', 'decisions', 'tools'], INTRO = 105, LEG = 84, FPS = 30, LENGTH = (INTRO + LEG * 5) / 30, T = NAMES.map((_, i) => (INTRO - .75 + LEG * i) / FPS);
 const LABEL = [['2022', 'Houston'], ['2022', 'Process'], ['2024', 'Piping'], ['2025', 'Project controls'], ['2026', 'Decisions'], ['Now', 'Software']];
 function film() {
