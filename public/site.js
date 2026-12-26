@@ -83,7 +83,7 @@ function film() {
       const W = cam.offsetWidth, H = cam.offsetHeight, to = at ? 1 : innerWidth / (W * .66); z = z > 1.01 ? to : z + (to - z) * k; aim += ((at ? .68 : .485) - aim) * k;
       put(`translate3d(${(innerWidth / 2 - aim * W * z).toFixed(2)}px,${(H * (1 - z) * .55).toFixed(2)}px,0) scale(${z.toFixed(4)})`);
     } else if (soft) { // drawn without the graphics chip: at the stops the film keeps to the right of the words, so there is less to draw. The change follows the film's own clock
-      const c = clamp((ok && now ? time() - T[0] : at ? 9 : 0) / (T[1] - T[0]) * 1.7), p = c * c * (3 - 2 * c), side = (30 * p).toFixed(2) + '%', fit = Math.min(1, 1920 / 900 / (innerWidth / innerHeight) / .9); if (cam.style.left !== side) cam.style.left = side; put(p > .999 ? 'none' : `scale(${(fit + (1 - fit) * p).toFixed(4)})`);
+      const c = clamp((ok && now ? time() - T[0] : at ? 9 : 0) / (T[1] - T[0]) * 1.7), p = c * c * (3 - 2 * c), side = (30 * p).toFixed(2) + '%', fit = Math.min(1, 1920 / 900 / (innerWidth / innerHeight) / .9); if (cam.style.left !== side) { cam.style.left = side; cam.style.setProperty('--edge', (1 - p).toFixed(3)); } put(p > .999 ? 'none' : `scale(${(fit + (1 - fit) * p).toFixed(4)})`);
     } else { const seen = 1920 / 900 / (cam.offsetWidth / cam.offsetHeight), fit = at ? 1.025 : Math.min(1.025, seen / .9); z += (fit - z) * k; put(`translate3d(${(-x * 11).toFixed(2)}px,${(-y * 7).toFixed(2)}px,0) scale(${z.toFixed(4)})`); }
     run = root.classList.contains('past') ? 0 : requestAnimationFrame(loop); if (!run) { now?.pause(); sleep(-1); }
   }
