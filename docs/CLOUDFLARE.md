@@ -1,8 +1,8 @@
 # Moving luqmanismat.com from Vercel to Cloudflare
 
-Written 25 December 2026. Nothing below has been done on Cloudflare or Vercel yet. Each step that changes something public needs the owner's word.
+**Moved 25 December 2026.** luqmanismat.com is served from Cloudflare: the `www` route, the redirect rule for the bare domain, and the proxy on both records are on. Of the zone settings in step 4, none was changed. Vercel is untouched and is the way back. Each step that changes something public needs the owner's word.
 
-## Where it stands
+## Where it stood before the move
 
 - The domain is registered at Cloudflare and its DNS is already there. Only two records send visitors to Vercel: `A luqmanismat.com` to `76.76.21.21` and `CNAME www` to `cname.vercel-dns.com`, both "DNS only". The certificate for the domain and `*.luqmanismat.com` is active.
 - The new site is plain files, so there is no framework to convert and no server, database, variable or secret to move. One small Worker (`worker/index.js`) serves the films in parts, which Safari needs.

@@ -1,7 +1,7 @@
 // luqmanismat.com on Cloudflare: static files from dist/, plus a small Worker for the films.
 //   npm run check:deploy   build and check, uploads nothing
 //   npm run deploy         uploads: only on the owner's word
-// The steps for moving the domain are in docs/CLOUDFLARE.md.
+// This is the live site. The move and the way back to Vercel are in docs/CLOUDFLARE.md.
 import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
@@ -15,8 +15,8 @@ export default defineConfig({
       notFoundHandling: "404-page",
       runWorkerFirst: ["/assets/film/*"],
     },
-    // Not connected to luqmanismat.com yet. For the move, add (docs/CLOUDFLARE.md):
-    // triggers: [{ type: "fetch", pattern: "www.luqmanismat.com/*", zone: "luqmanismat.com" }],
-    workersDev: true, // the copy for checking; false after the move
+    // Answers for www while its DNS record is proxied; the bare domain has a redirect rule (docs/CLOUDFLARE.md).
+    triggers: [{ type: "fetch", pattern: "www.luqmanismat.com/*", zone: "luqmanismat.com" }],
+    workersDev: true, // the copy for checking
   },
 });
