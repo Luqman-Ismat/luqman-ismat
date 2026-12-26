@@ -43,21 +43,24 @@ async function writing() {
 // over the film: no pattern, only a soft lamp that follows the cursor (with the crosshair that bg.js draws on everything)
 TEN21Bg.motifs.lamp = { film: true, init() {}, draw(s, g, f) { if (f.on < .01) return false; const R = Math.min(560, s.w * .34), l = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, R); [[0, .20], [.35, .10], [.7, .025], [1, 0]].forEach(([p, a]) => l.addColorStop(p, `rgba(190,235,208,${a * f.on})`)); g.fillStyle = l; g.fillRect(f.x - R, f.y - R, R * 2, R * 2); return false; } };
 const bg = $('#bg'), parts = $$('[data-tone-to]'); let part = null;
-function where() { let best = parts[0]; for (const s of parts) if (s.getBoundingClientRect().top < innerHeight * .55) best = s; return best; }
+function where() { let best = parts[0]; for (const s of parts) if (s.id === 'writing' ? s.offsetTop - scrollY < 64 : s.getBoundingClientRect().top < innerHeight * .55) best = s; return best; } // Writing slides over the film: the tone turns when it reaches the header
 function settle() {
   const s = where(); if (s === part) return; part = s; root.dataset.tone = s.dataset.toneTo; root.classList.toggle('on-end', s.id === 'contact'); root.classList.toggle('past', !s.classList.contains('film'));
-  if (!still && bg.dataset.now !== s.dataset.motif) { bg.dataset.now = s.dataset.motif;  TEN21Bg.mount(bg, s.dataset.motif, { strength: 1, cursor: soft ? 'off' : 'on' }); }
+  if (!still && bg.dataset.now !== s.dataset.motif) { bg.dataset.now = s.dataset.motif;  TEN21Bg.mount(bg, s.dataset.motif, { strength: 1, cursor: soft ? 'off' : 'on', finest: soft ? 1 : 1.5 }); }
   $('.reel')?.classList.toggle('on', s.classList.contains('film'));
   const v = $('#sign'); if (v && s.id === 'contact' && !still) { v.loop = false; v.src = `assets/film/sign${size}.mp4`; v.play().catch(() => {}); v.onended = () => { v.src = `assets/film/rest-name${size}.mp4`; v.loop = true; v.onended = null; v.play().catch(() => {}); }; } else if (v) v.pause();
 }
 
 /* ---------- the film: it always plays, forward or back, toward the stop the page is at. It is never dragged frame by frame ---------- */
 const size = innerWidth * devicePixelRatio > 2100 ? '-4k' : '';
+// 60 pictures a second where the browser can show them; 30 where it draws without the graphics chip or the decoder is slow
+const SIXTY = false; // the 60-a-second films are there
+let quick = !SIXTY || still || soft || !$('.film') ? '' : await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.640034"', width: size ? 3840 : 1920, height: size ? 1800 : 900, bitrate: size ? 12e6 : 5e6, framerate: 60 } }).then(q => q.supported && q.smooth ? '-60' : '', () => '') ?? '';
 const NAMES = ['name', 'process', 'piping', 'tracking', 'decisions', 'tools'], INTRO = 105, LEG = 84, FPS = 30, LENGTH = (INTRO + LEG * 5) / 30, T = NAMES.map((_, i) => (INTRO - .75 + LEG * i) / FPS);
 const LABEL = [['2022', 'Houston'], ['2022', 'Process'], ['2024', 'Piping'], ['2025', 'Project controls'], ['2026', 'Decisions'], ['Now', 'Software']];
 function film() {
-  const sec = $('.film'), cam = $('.cam'), fwd = $('#fwd'), rev = $('#rev'), pic = $('#still'), cards = NAMES.map(n => $(`[data-at=${n}]`)), shade = $('.shade'); let at = -1, now = null, swapping = false, ok = false, x = 0, y = 0, mx = 0, my = 0, z = 1.02, aim = .485, goal = 0, rate = 1, was = '', last = performance.now(), run = 0;
-  const step = () => { const b = sec.getBoundingClientRect(); return Math.round(clamp(-b.top / (b.height - innerHeight)) * 5); }, time = () => now === rev ? LENGTH - rev.currentTime : fwd.currentTime;
+  const sec = $('.film'), cam = $('.cam'), fwd = $('#fwd'), rev = $('#rev'), pic = $('#still'), cards = NAMES.map(n => $(`[data-at=${n}]`)), shade = $('.shade'); let natural = false, at = -1, now = null, swapping = false, ok = false, x = 0, y = 0, mx = 0, my = 0, z = 1.02, aim = .485, goal = 0, rate = 1, was = '', last = performance.now(), run = 0;
+  const step = () => { if (natural) return 5; const b = sec.getBoundingClientRect(); return Math.round(clamp(-b.top / (b.height - innerHeight)) * 5); }, time = () => now === rev ? LENGTH - rev.currentTime : fwd.currentTime;
   const use = v => { now = v; for (const o of [fwd, rev]) { o.classList.toggle('now', o === v); if (o !== v) o.pause(); } };
   // the other film is moved to the same picture first, and shown only when that picture is there
   function turn(v) { swapping = true; now?.pause(); const t = clamp(LENGTH - v.currentTime === time() ? v.currentTime : LENGTH - (now ? now.currentTime : LENGTH), 0, LENGTH - .02), done = () => { clearTimeout(late); v.removeEventListener('seeked', done); use(v); swapping = false; go(); }, late = setTimeout(done, 700); v.addEventListener('seeked', done); v.currentTime = t; }
@@ -75,55 +78,92 @@ function film() {
   function sleep(i) { if (live === i) return; const o = rest[live]; live = i; if (o) { o.classList.remove('on'); setTimeout(() => { if (o !== rest[live]) o.pause(); }, 380); } const v = rest[i]; if (!v) return; load(i); v.currentTime = 0; v.play().then(() => v.requestVideoFrameCallback(() => { if (live === i) v.classList.add('on'); })).catch(() => {}); }
   function loop(t) {
     const dt = Math.min(.05, (t - last) / 1000), e = 1 - Math.exp(-dt * 3.5); last = t; x += (mx - x) * e; y += (my - y) * e; drive();
-    const k = soft ? 1 : 1 - Math.exp(-dt * 2.2), put = v => { if (v !== was) cam.style.transform = was = v; };
+    const k = 1 - Math.exp(-dt * 2.2), put = v => { if (v !== was) cam.style.transform = was = v; };
     if (innerWidth <= 820) { // phone: the whole frame is wider than the screen. The name is shown whole, the stops close up
       const W = cam.offsetWidth, H = cam.offsetHeight, to = at ? 1 : innerWidth / (W * .66); z = z > 1.01 ? to : z + (to - z) * k; aim += ((at ? .68 : .485) - aim) * k;
       put(`translate3d(${(innerWidth / 2 - aim * W * z).toFixed(2)}px,${(H * (1 - z) * .55).toFixed(2)}px,0) scale(${z.toFixed(4)})`);
-    } else { const seen = 1920 / 900 / (cam.offsetWidth / cam.offsetHeight), fit = at ? (soft ? 1 : 1.025) : Math.min(1.025, seen / .9); z += (fit - z) * k; put(soft && at ? 'none' : `translate3d(${(-x * 11).toFixed(2)}px,${(-y * 7).toFixed(2)}px,0) scale(${z.toFixed(4)})`); }
+    } else if (soft) { // drawn without the graphics chip: at the stops the film keeps to the right of the words, so there is less to draw. The change follows the film's own clock
+      const c = clamp((ok && now ? time() - T[0] : at ? 9 : 0) / (T[1] - T[0]) * 1.7), p = c * c * (3 - 2 * c), side = (30 * p).toFixed(2) + '%', fit = Math.min(1, 1920 / 900 / (innerWidth / innerHeight) / .9); if (cam.style.left !== side) cam.style.left = side; put(p > .999 ? 'none' : `scale(${(fit + (1 - fit) * p).toFixed(4)})`);
+    } else { const seen = 1920 / 900 / (cam.offsetWidth / cam.offsetHeight), fit = at ? 1.025 : Math.min(1.025, seen / .9); z += (fit - z) * k; put(`translate3d(${(-x * 11).toFixed(2)}px,${(-y * 7).toFixed(2)}px,0) scale(${z.toFixed(4)})`); }
     run = root.classList.contains('past') ? 0 : requestAnimationFrame(loop); if (!run) { now?.pause(); sleep(-1); }
   }
   const go = () => { if (!run && !root.classList.contains('past')) { last = performance.now(); run = requestAnimationFrame(loop); } };
   function scroll() {
-    const i = step(); go(); if (i === at) return; at = i; cards.forEach((c, k) => c.classList.toggle('in', k === i)); shade.classList.toggle('on', i > 0); $('#yr').textContent = LABEL[i][0]; $('#st').textContent = LABEL[i][1];
+    const i = step(); go(); if (i === at) return; cards[1].classList.toggle('late', soft && at === 0); at = i; cards.forEach((c, k) => c.classList.toggle('in', k === i)); shade.classList.toggle('on', i > 0); sec.classList.toggle('last', i === 5); $('#yr').textContent = LABEL[i][0]; $('#st').textContent = LABEL[i][1];
     if (!ok) pic.src = `assets/${NAMES[i]}.jpg`; go();
   }
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', () => { at = -1; scroll(); }); addEventListener('pointermove', e => { if (soft || e.pointerType === 'touch') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  fwd.addEventListener('canplay', () => { if (ok) return; ok = true; const i = step(); if (i) fwd.currentTime = T[i]; use(fwd); rev.src = `assets/film/back${size}.mp4`; rev.preload = 'auto'; rev.load(); go(); }, { once: true }); fwd.addEventListener('error', () => { ok = false; }); fwd.src = `assets/film/film${size}.mp4`; scroll();
-  parts_(() => at, () => !ok || !now || (!swapping && Math.abs(T[at] - time()) < .45));
+  fwd.addEventListener('canplay', () => { if (ok) return; ok = true; const i = step(); if (i) fwd.currentTime = T[i]; use(fwd); rev.src = `assets/film/back${size}${quick}.mp4`; rev.preload = 'auto'; rev.load(); go(); }, { once: true }); fwd.addEventListener('error', () => { ok = false; if (quick) { quick = ''; fwd.src = `assets/film/film${size}.mp4`; } }); fwd.src = `assets/film/film${size}${quick}.mp4`; scroll();
+  parts_(() => at, v => { if (v !== natural) { natural = v; scroll(); } }, () => !ok || !now || (!swapping && Math.abs(T[at] - time()) < .45));
   window.__film = { get t() { return time(); }, T, get at() { return at; }, get dir() { return now === rev ? -1 : 1; } };
 }
 
 /* ---------- the scroll goes in parts: one push plays the film to the next stop, and there it rests until the next push ----------
-   The page itself does not move during the film (the stage is pinned), so nothing but the film has to be drawn. After the last stop the page scrolls as usual. */
-function parts_(at, arrived) {
-  const sec = $('.film'), next = $('#writing'), PUSH = 40, QUIET = 160; let sum = 0, lastEvent = 0, held = false, lockTill = 0, gliding = false, ty = null, size = 0;
-  const top = i => sec.offsetTop + i * (sec.offsetHeight - innerHeight) / 5, end = () => next.offsetTop, jump = y => scrollTo({ top: y, behavior: 'instant' }), inFilm = () => scrollY < end() - 2;
-  function glide(to) { if (soft) { jump(to); return; } gliding = true; const from = scrollY, t0 = performance.now(), ms = 950; (function f(n) { const k = clamp((n - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - (2 - 2 * k) ** 3 / 2; jump(from + (to - from) * e); k < 1 ? requestAnimationFrame(f) : gliding = false; })(t0); }
+   The page itself does not move during the film (the stage is pinned), so nothing but the film has to be drawn.
+   After the last stop the page belongs to the hand again: Writing slides up over the film as far as it is pulled, and finishes the way by itself when the hand lets go. */
+function parts_(at, setNatural, arrived) {
+  const sec = $('.film'), next = $('#writing'), reel = $('.reel'), words = $('.stage'), PUSH = 40, QUIET = 160; let sum = 0, lastEvent = 0, held = false, lockTill = 0, glides = 0, gliding = false, ty = null, size = 0, peak = 0, firm = 0, lastY = scrollY, dir = 0, touch = false, handAt = 0, rest = 0;
+  const top = i => sec.offsetTop + i * (sec.offsetHeight - innerHeight) / 5, end = () => next.offsetTop, last = () => top(5), jump = y => scrollTo({ top: y, behavior: 'instant' }), inFilm = () => scrollY < last() - 2 || (at() < 5 && scrollY < end() - 2), between = () => scrollY > last() + 2 && scrollY < end() - 2;
+  const stop = () => { glides++; if (!soft) gliding = false; };
+  function glide(to) { // leaves quickly and lands softly; the way left decides how long it takes
+    if (soft) { // moving the whole page is slow here: the sheet is moved as one finished picture over the resting film, and the page takes its place at the end
+      if (gliding || Math.abs(to - scrollY) < 1) return; gliding = true; const y = scrollY, down = to > y, film = $$('.cam video').filter(v => !v.paused); film.forEach(v => v.pause()); if (!down) { setNatural(true); jump(to); }
+      const at = v => ({ transform: `translate3d(0,${v}px,0)` }), a = next.animate(down ? [at(0), at(y - to)] : [at(to - y), at(0)], { duration: 850, easing: 'cubic-bezier(.35,.1,.15,1)', fill: 'both' });
+      words.animate(down ? [{ opacity: 1 }, { opacity: 0, offset: .4 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], { duration: 850 });
+      a.onfinish = () => { if (down) jump(to); a.cancel(); gliding = false; if (!down) film.concat($$('.rest.on')).forEach(v => v.play().catch(() => {})); }; return;
+    }
+    const from = scrollY, way = to - from, me = ++glides, ms = 420 + 480 * Math.min(1, Math.abs(way) / innerHeight); if (Math.abs(way) < 1) { gliding = false; return; } gliding = true; let t0 = 0;
+    requestAnimationFrame(function f(n) { if (me !== glides) return; t0 ||= n - 12; const k = clamp((n - t0) / ms); jump(k < 1 ? from + way * (1 - (1 - k ** 1.25) ** 3) : to); if (k < 1) requestAnimationFrame(f); else gliding = false; });
+  }
   const busy = () => gliding || performance.now() < lockTill || !(at() === 0 || arrived());
   function go(d) { // one part on or back; false when the page should scroll by itself
-    if (!inFilm()) { if (d < 0 && scrollY <= end() + 2) { glide(top(5)); lockTill = performance.now() + 500; return true; } return false; }
-    const i = at() + d; if (i < 0) return true; lockTill = performance.now() + 500; if (i > 5) glide(end()); else jump(top(i)); return true;
+    if (d < 0 && scrollY > last() + 2) { if (scrollY > end() + 2) return false; glide(last()); return true; }
+    const i = at() + d; if (i < 0) return true; if (i > 5) { glide(end()); return true; } lockTill = performance.now() + 500; setNatural(false); jump(top(i)); return true;
   }
   addEventListener('wheel', e => {
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const n = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), fresh = n - lastEvent > QUIET, a = Math.abs(dy); lastEvent = n;
-    if (fresh) { sum = 0; held = false; } else if (held && a > size * 1.6 && a > 30 && n > lockTill) { held = false; sum = 0; } // a new push on top of the fading glide of a trackpad
-    size = a; const film = inFilm();
-    if (!film && (dy > 0 || scrollY + dy > end())) { if (gliding || (held && scrollY <= end() + 2)) e.preventDefault(); return; }
-    e.preventDefault(); if (!film && scrollY > end() + 2) { jump(end()); held = true; return; } // coming up from the page: rest at its top first
-    if (held || busy()) { held = true; return; }
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const n = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1), when = Math.min(n, e.timeStamp || n), fresh = when - lastEvent > QUIET, a = Math.abs(dy); lastEvent = when; handAt = n; // the time of the push itself: on a busy computer events arrive late
+    firm = !fresh && a >= size * .98 && a > 30 ? firm + 1 : 0; // a hand that keeps turning the wheel, not the fading glide of a trackpad
+    if (fresh) { sum = 0; held = false; } else if (held && n > lockTill && (firm > 3 || (a > size * 1.6 && a > 30))) { held = false; sum = 0; }
+    peak = fresh ? a : Math.max(peak, a); const tail = peak > 30 && a < peak * .4 && a <= size; // the fading glide of a trackpad: the page finishes the way at once instead of creeping
+    size = a; const y = scrollY;
+    if (y > last() + 2 || (dy > 0 && y >= last() - 2 && at() === 5)) { // from the last stop on the page moves with the hand
+      const d = Math.sign(dy), low = end(), swallow = () => { held = true; e.preventDefault(); };
+      if (d > 0 ? y >= low - 2 : y > low + 2) { // the page itself: it scrolls as any page. On the way up it rests at its top first
+        if (d > 0 ? gliding || (held && y <= low + 2) : y + dy < low) { if (d < 0) { stop(); jump(low); lockTill = n + 500; } swallow(); } return;
+      }
+      if (gliding) { if (soft || d === dir) { swallow(); return; } stop(); held = false; }
+      if (held || (y <= last() + 2 && busy()) || n < lockTill) { swallow(); return; }
+      const notch = e.deltaMode || (e.wheelDeltaY && Math.abs(e.wheelDeltaY + 3 * e.deltaY) > 1); // one click of a mouse wheel is the whole push; a trackpad pulls the page along
+      if (soft || notch || (tail && between())) { swallow(); dir = d; glide(d > 0 ? low : last()); return; }
+      if (d < 0 && y + dy < last()) { swallow(); jump(last()); lockTill = n + 700; } return;
+    }
+    e.preventDefault(); if (held || busy()) { held = true; return; }
     sum += dy; if (Math.abs(sum) >= PUSH) { held = true; go(Math.sign(sum)); sum = 0; }
   }, { passive: false });
-  addEventListener('touchstart', e => { ty = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
-  addEventListener('touchmove', e => { if (ty === null) return; const d = ty - e.touches[0].clientY; if (!inFilm() && !(d < 0 && scrollY <= end() + 2)) return; if (e.cancelable) e.preventDefault(); if (Math.abs(d) > 36) { ty = null; if (!busy()) go(Math.sign(d)); } }, { passive: false });
-  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,select,textarea') || (e.key === ' ' && e.target.closest('a,button'))) return; const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!d || (!inFilm() && (d > 0 || scrollY > end() + 2))) return; e.preventDefault(); if (!e.repeat && !busy()) go(d); });
+  addEventListener('scroll', () => {
+    const y = scrollY; dir = Math.sign(y - lastY) || dir; lastY = y; const past = y > last() + 2, near = performance.now() - handAt < 500;
+    if (past) setNatural(true); else if (y > last() - 2 || !near) setNatural(false); // a throw from below may run into the film: it stays at its last stop
+    words.style.opacity = past && y < end() ? clamp(1 - (y - last()) / innerHeight * 2.4).toFixed(2) : '';
+    if (!soft) reel.style.transform = past && y < end() ? `translate3d(0,${(-.16 * (y - last())).toFixed(1)}px,0)` : '';
+    clearTimeout(rest); rest = setTimeout(quiet, 130);
+  }, { passive: true });
+  function quiet() { // the hand has let go
+    if (gliding || touch) return; const y = scrollY; if (y < last() - 2) { if (at() === 5 && performance.now() - handAt < 1500 && Math.abs(y - last()) > innerHeight * .6) { jump(last()); } return; }
+    if (between() && performance.now() - handAt < 1500) { const gone = (y - last()) / (end() - last()); glide(dir > 0 ? (gone > .02 ? end() : last()) : (gone < .98 ? last() : end())); }
+  }
+  addEventListener('touchstart', e => { stop(); touch = true; handAt = performance.now(); ty = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { if (e.touches.length) return; touch = false; handAt = performance.now(); clearTimeout(rest); rest = setTimeout(quiet, 130); }, { passive: true });
+  addEventListener('touchmove', e => { handAt = performance.now(); if (ty === null) { if (inFilm() && e.cancelable) e.preventDefault(); return; } const d = ty - e.touches[0].clientY; if (scrollY > last() + 2 || (d >= 0 && at() === 5 && arrived() && scrollY >= last() - 2)) { if (Math.abs(d) > 4) ty = NaN; return; } if (ty !== ty) return; if (e.cancelable) e.preventDefault(); if (Math.abs(d) > 36) { ty = null; if (!busy()) go(Math.sign(d)); } }, { passive: false });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,select,textarea') || (e.key === ' ' && e.target.closest('a,button'))) return; const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!d || scrollY > end() + 2 || (d > 0 && scrollY >= end() - 2)) return; e.preventDefault(); if (!e.repeat && !busy()) go(d); });
   // links cut straight to their section instead of running through the whole film
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && $(a.getAttribute('href')); if (!t || e.metaKey || e.ctrlKey) return; e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); jump(t.id === 'top' ? 0 : t.getBoundingClientRect().top + scrollY); });
-  let rt = 0, keep = null; addEventListener('resize', () => { if (keep === null && inFilm()) keep = at(); clearTimeout(rt); rt = setTimeout(() => { if (keep !== null && inFilm()) jump(top(keep)); keep = null; }, 150); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && $(a.getAttribute('href')); if (!t || e.metaKey || e.ctrlKey) return; e.preventDefault(); stop(); handAt = 0; history.pushState(null, '', a.getAttribute('href')); jump(t.id === 'top' ? 0 : t.getBoundingClientRect().top + scrollY); });
+  let rt = 0, keep = null; addEventListener('resize', () => { if (keep === null && inFilm()) keep = at(); clearTimeout(rt); rt = setTimeout(() => { if (keep !== null) jump(top(keep)); keep = null; }, 150); });
 }
 
-writing(); settle(); addEventListener('scroll', settle, { passive: true }); if ($('.film') && !still) film();
+writing(); settle(); addEventListener('scroll', settle, { passive: true }); if (soft) addEventListener('scroll', () => TEN21Bg.hold(160), { passive: true }); if ($('.film') && !still) film();
 $('.save')?.addEventListener('click', () => print());
-if (!still) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.head,.topics,.post,dl,.art,.more').forEach(e => { e.classList.add('up'); io.observe(e); }); }
+if (!still) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.head,.topics,.post,dl,.art,.more').forEach(e => { if (e.closest('#writing')) return; // it arrives with its sheet
+  e.classList.add('up'); io.observe(e); }); }
 root.dataset.ready = 1;
 
 /* ---------- article: the contents list follows the text, a line at the top shows how far along the reader is ---------- */

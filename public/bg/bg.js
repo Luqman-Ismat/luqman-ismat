@@ -234,7 +234,7 @@ function listen(on){
 /* ---------- Size: at most 1.5 device pixels, and never more than 8 million in one canvas ---------- */
 function size(s){
   var w=s.el.clientWidth,h=s.el.clientHeight;if(!w||!h){s.w=0;return}
-  var r=Math.min(devicePixelRatio||1,1.5,Math.sqrt(8e6/(w*h)));if(s.w===w&&s.h===h&&s.r===r)return;
+  var r=Math.min(devicePixelRatio||1,s.opts.finest||1.5,Math.sqrt(8e6/(w*h)));if(s.w===w&&s.h===h&&s.r===r)return;
   s.w=w;s.h=h;s.r=r;s.el.width=Math.round(w*r);s.el.height=Math.round(h*r);s.T=76*clamp(Math.pow(w*h/1296000,.35),.82,1.5);s.m.init(s);
   if(s.first){s.first=false;requestAnimationFrame(function(){s.el.classList.add('bg-on')})}
 }
@@ -253,9 +253,11 @@ function paint(s,quiet,dt){
   s.blank=k<.004;if(!s.blank)crosshair(s.g,s,f,k);return busy;
 }
 
+var rest=0;function hold(ms){rest=Math.max(rest,performance.now()+ms)}
 /* ---------- One loop. Full rate while something moves, 12 a second when still, off when nothing is on screen ---------- */
 function frame(now){
   raf=0;if(document.hidden||calm())return;
+  if(now<rest){timer=setTimeout(function(){timer=0;raf=requestAnimationFrame(frame)},rest-now+8);last=now;return} /* held still while the page scrolls, where drawing is slow */
   var dt=Math.min(.09,Math.max(.001,(now-last)/1000)),e=1-Math.exp(-dt*6.5),busy=false,drawn=0,t0=performance.now();last=now;time+=dt;
   P.x+=(P.tx-P.x)*e;P.y+=(P.ty-P.y)*e;P.on+=(P.want-P.on)*(1-Math.exp(-dt*(P.want?3.2:1.8)));P.stir+=((now-P.moved<140?1:0)-P.stir)*(1-Math.exp(-dt*2.4));
   scroll.y+=(scroll.ty-scroll.y)*(1-Math.exp(-dt*8));if(Math.abs(scroll.ty-scroll.y)<.3)scroll.y=scroll.ty;
@@ -308,7 +310,7 @@ function bench(el,n){
 }
 new MutationObserver(function(){if(!col.bg)return;readColours(calm());calm()?still():kick()}).observe(root,{attributes:true,attributeFilter:['data-tone']});
 less.addEventListener('change',function(){if(calm())still();else kick()});
-window.TEN21Bg={mount:mount,unmount:unmount,motifs:motifs,bench:bench,stats:function(){return{ms:cost.length?cost.reduce(function(a,b){return a+b},0)/cost.length:0,loop:raf?'full':timer?'idle':'off',canvases:list.length}}};
+window.TEN21Bg={hold:hold,mount:mount,unmount:unmount,motifs:motifs,bench:bench,stats:function(){return{ms:cost.length?cost.reduce(function(a,b){return a+b},0)/cost.length:0,loop:raf?'full':timer?'idle':'off',canvases:list.length}}};
 function auto(){
   var all=document.querySelectorAll('canvas[data-bg]');all.forEach(function(c){if(!find(c))mount(c)});
   if(list.length&&!calm()&&matchMedia('(any-hover: hover)').matches&&list.every(function(s){return!s.fixed&&!s.off})){
